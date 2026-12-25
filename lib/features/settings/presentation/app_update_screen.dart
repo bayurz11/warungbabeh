@@ -11,7 +11,10 @@ import 'package:restopos_mobile/app/widgets/app_toast.dart';
 import 'package:restopos_mobile/app/widgets/responsive_content.dart';
 import 'package:restopos_mobile/app/widgets/swipe_back_wrapper.dart';
 
-const _githubRepository = String.fromEnvironment('GITHUB_REPOSITORY');
+const _githubRepository = String.fromEnvironment(
+  'GITHUB_REPOSITORY',
+  defaultValue: 'bayurz11/warungbabeh',
+);
 
 class AppUpdateScreen extends ConsumerStatefulWidget {
   const AppUpdateScreen({super.key});

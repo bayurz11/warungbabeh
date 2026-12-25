@@ -1,6 +1,6 @@
 # Pembaruan aplikasi dari GitHub Releases
 
-Aplikasi membaca rilis publik terbaru dari GitHub. Tidak memerlukan perubahan API.
+Aplikasi membaca rilis publik terbaru dari `bayurz11/warungbabeh`. Tidak memerlukan perubahan API. Repositori ini sudah publik, sehingga aplikasi dapat menggunakan GitHub Releases tanpa token.
 
 ## Yang perlu disiapkan
 
@@ -13,18 +13,19 @@ Aplikasi membaca rilis publik terbaru dari GitHub. Tidak memerlukan perubahan AP
 
 ## Build
 
-Ganti `pemilik/repo` dengan alamat repositori GitHub publik. Jalankan dari `apps/mobile`:
+Alamat repositori sudah dikonfigurasi. Jalankan dari `apps/mobile`:
 
 ```powershell
 flutter pub get
-flutter build apk --release --dart-define=GITHUB_REPOSITORY=pemilik/repo
-flutter build windows --release --dart-define=GITHUB_REPOSITORY=pemilik/repo
+flutter build apk --release
+flutter build windows --release
 ```
 
-Salin APK release dan installer Windows hasil build ke sebuah GitHub Release bertag `v1.1.0`. Pengguna lalu dapat membuka **Pengaturan → Pembaruan Aplikasi** untuk mengecek dan memasang versi tersebut.
+Buat GitHub Release bertag `v1.1.0`, lalu unggah APK universal dan installer Windows dengan ekstensi `.exe`. Pemeriksaan aplikasi memakai API GitHub `releases/latest`, sehingga hanya rilis stabil terbaru yang digunakan. Pengguna membuka **Pengaturan → Pembaruan Aplikasi** untuk mengecek dan memasang versi tersebut.
 
 ## Perilaku pemasangan
 
 - Android mengunduh APK lalu membuka pemasang sistem. Pengguna perlu menyetujui izin pemasangan dari aplikasi Warung Babeh jika Android memintanya.
 - Windows mengunduh installer dan membukanya. Installer memasang untuk pengguna yang sedang masuk, menutup aplikasi versi lama, lalu mengganti berkas aplikasi.
 - Menu hanya mengambil rilis stabil terbaru (bukan prerelease). Repositori privat memerlukan layanan perantara tepercaya; jangan menyimpan token GitHub di dalam aplikasi.
+- Jika source code ini dipindahkan ke fork, ganti nilai default `GITHUB_REPOSITORY` di `app_update_screen.dart` atau berikan `--dart-define=GITHUB_REPOSITORY=pemilik/repo` saat build.
