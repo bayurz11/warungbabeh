@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "585419301459",
+    "project_id": "restopos-production",
+    "storage_bucket": "restopos-production.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:585419301459:android:a84b15305a49c59f039ca6",
+        "android_client_info": {
+          "package_name": "com.restopos.restopos_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAC2StasTiGyR7-CSkp0hijNpBfRdPyVks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
