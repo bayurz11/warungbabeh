@@ -175,6 +175,17 @@ List<AppFeatureEntry> buildAvailableFeatures(
   if (profile.canManageRestaurantProfile) {
     add(
       const AppFeatureEntry(
+        title: 'Notifikasi Pesanan',
+        subtitle: 'Atur pemberitahuan pesanan masuk untuk tiap bagian',
+        icon: HeroiconsOutline.bellAlert,
+        color: gold,
+        route: '/settings/push-notifications',
+      ),
+    );
+  }
+  if (profile.canManageRestaurantProfile) {
+    add(
+      const AppFeatureEntry(
         title: 'Profil Restoran',
         subtitle: 'Atur identitas restoran yang tampil pada struk',
         icon: HeroiconsOutline.buildingStorefront,

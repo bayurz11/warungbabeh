@@ -32,6 +32,7 @@ import 'package:restopos_mobile/features/settings/presentation/master_data_scree
 import 'package:restopos_mobile/features/settings/presentation/master_data_tables_screen.dart';
 import 'package:restopos_mobile/features/settings/presentation/printer_connections_screen.dart';
 import 'package:restopos_mobile/features/settings/presentation/reminder_settings_screen.dart';
+import 'package:restopos_mobile/features/settings/presentation/push_notification_settings_screen.dart';
 import 'package:restopos_mobile/features/settings/presentation/restaurant_profile_screen.dart';
 import 'package:restopos_mobile/features/settings/presentation/settings_screen.dart';
 import 'package:restopos_mobile/features/settings/presentation/tax_settings_screen.dart';
@@ -210,6 +211,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) =>
             _rootPage(state: state, child: const ReminderSettingsScreen()),
+      ),
+      GoRoute(
+        path: '/settings/push-notifications',
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => _rootPage(
+          state: state,
+          child: const PushNotificationSettingsScreen(),
+        ),
       ),
       GoRoute(
         path: '/settings/restaurant-profile',

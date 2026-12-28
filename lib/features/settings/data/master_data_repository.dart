@@ -13,19 +13,27 @@ class MasterDataRepository {
 
   final Dio _dio;
 
-  Future<double> fetchTaxRatePercent() async {
+  Future<TaxSettingsData> fetchTaxSettings() async {
     final response = await _dio.get<Map<String, dynamic>>('/settings/tax');
     final data = response.data?['data'] as Map<String, dynamic>? ?? const {};
-    return (data['tax_rate_percent'] as num?)?.toDouble() ?? 0;
+    return TaxSettingsData.fromJson(data);
   }
 
-  Future<double> updateTaxRatePercent(double rate) async {
+  Future<TaxSettingsData> updateTaxSettings({
+    required double rate,
+    required String receiptTaxNote,
+    required bool receiptTaxNoteEnabled,
+  }) async {
     final response = await _dio.put<Map<String, dynamic>>(
       '/settings/tax',
-      data: {'tax_rate_percent': rate},
+      data: {
+        'tax_rate_percent': rate,
+        'receipt_tax_note': receiptTaxNote,
+        'receipt_tax_note_enabled': receiptTaxNoteEnabled,
+      },
     );
     final data = response.data?['data'] as Map<String, dynamic>? ?? const {};
-    return (data['tax_rate_percent'] as num?)?.toDouble() ?? rate;
+    return TaxSettingsData.fromJson(data);
   }
 
   Future<List<ManageTableItem>> fetchTables() async {
@@ -717,6 +725,47 @@ class MasterDataRepository {
 
     return ReminderSettingsData.fromJson(data);
   }
+
+  Future<PushNotificationSettingsData> fetchPushNotificationSettings() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/settings/push-notifications',
+    );
+    final data = response.data?['data'] as Map<String, dynamic>? ?? const {};
+    return PushNotificationSettingsData.fromJson(data);
+  }
+
+  Future<PushNotificationSettingsData> updatePushNotificationSettings(
+    PushNotificationSettingsData settings,
+  ) async {
+    final response = await _dio.put<Map<String, dynamic>>(
+      '/settings/push-notifications',
+      data: settings.toJson(),
+    );
+    final data = response.data?['data'] as Map<String, dynamic>? ?? const {};
+    return PushNotificationSettingsData.fromJson(data);
+  }
+}
+
+class TaxSettingsData {
+  const TaxSettingsData({
+    required this.rate,
+    required this.receiptTaxNote,
+    required this.receiptTaxNoteEnabled,
+  });
+
+  final double rate;
+  final String receiptTaxNote;
+  final bool receiptTaxNoteEnabled;
+
+  factory TaxSettingsData.fromJson(
+    Map<String, dynamic> json,
+  ) => TaxSettingsData(
+    rate: (json['tax_rate_percent'] as num?)?.toDouble() ?? 0,
+    receiptTaxNote:
+        json['receipt_tax_note'] as String? ??
+        'Pajak atas transaksi ini ditanggung dan disetorkan oleh restoran sesuai ketentuan yang berlaku.',
+    receiptTaxNoteEnabled: json['receipt_tax_note_enabled'] as bool? ?? true,
+  );
 }
 
 class RestaurantProfileData {
@@ -781,6 +830,59 @@ class ReminderSettingsData {
       ),
     );
   }
+}
+
+class PushNotificationSettingsData {
+  const PushNotificationSettingsData({
+    required this.enabled,
+    required this.kitchenNew,
+    required this.barNew,
+    required this.waiterReady,
+    required this.qrPending,
+    required this.cashierBill,
+  });
+
+  final bool enabled;
+  final bool kitchenNew;
+  final bool barNew;
+  final bool waiterReady;
+  final bool qrPending;
+  final bool cashierBill;
+
+  factory PushNotificationSettingsData.fromJson(Map<String, dynamic> json) =>
+      PushNotificationSettingsData(
+        enabled: _asBool(json['enabled'], fallback: true),
+        kitchenNew: _asBool(json['kitchen_new'], fallback: true),
+        barNew: _asBool(json['bar_new'], fallback: true),
+        waiterReady: _asBool(json['waiter_ready'], fallback: true),
+        qrPending: _asBool(json['qr_pending'], fallback: true),
+        cashierBill: _asBool(json['cashier_bill'], fallback: true),
+      );
+
+  Map<String, dynamic> toJson() => {
+    'enabled': enabled,
+    'kitchen_new': kitchenNew,
+    'bar_new': barNew,
+    'waiter_ready': waiterReady,
+    'qr_pending': qrPending,
+    'cashier_bill': cashierBill,
+  };
+
+  PushNotificationSettingsData copyWith({
+    bool? enabled,
+    bool? kitchenNew,
+    bool? barNew,
+    bool? waiterReady,
+    bool? qrPending,
+    bool? cashierBill,
+  }) => PushNotificationSettingsData(
+    enabled: enabled ?? this.enabled,
+    kitchenNew: kitchenNew ?? this.kitchenNew,
+    barNew: barNew ?? this.barNew,
+    waiterReady: waiterReady ?? this.waiterReady,
+    qrPending: qrPending ?? this.qrPending,
+    cashierBill: cashierBill ?? this.cashierBill,
+  );
 }
 
 class ManageTableItem {

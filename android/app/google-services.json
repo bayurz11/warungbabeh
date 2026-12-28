@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "756144876589",
+    "project_id": "warung-babeh-pos",
+    "storage_bucket": "warung-babeh-pos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756144876589:android:4aecf8fadc9d5c844a5ca4",
+        "android_client_info": {
+          "package_name": "com.restopos.restopos_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAx6wAd-UhOR910GD7qQZKFviRUfWFXL8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

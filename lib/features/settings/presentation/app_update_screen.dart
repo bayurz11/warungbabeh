@@ -49,8 +49,7 @@ class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
       if (_githubRepository.trim().isEmpty ||
           !_githubRepository.contains('/')) {
         throw const _UpdateException(
-          'Belum ada alamat repositori GitHub. Build aplikasi dengan '
-          'GITHUB_REPOSITORY=owner/nama-repo.',
+          'Informasi pembaruan belum tersedia. Coba lagi nanti.',
         );
       }
       final response = await _dio.get<Map<String, dynamic>>(
@@ -63,7 +62,7 @@ class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
       final asset = candidates.isEmpty ? null : candidates.first;
       if (asset == null) {
         throw const _UpdateException(
-          'Rilis GitHub terbaru belum memiliki installer yang sesuai untuk perangkat ini.',
+          'Pembaruan belum tersedia untuk perangkat ini.',
         );
       }
       if (!mounted) return;
@@ -78,8 +77,8 @@ class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
       if (mounted) {
         setState(() {
           _error = statusCode == 404
-              ? 'Rilis GitHub belum ditemukan. Pastikan repositori publik dan sudah memiliki rilis.'
-              : 'Tidak dapat memeriksa GitHub. Periksa koneksi internet lalu coba lagi.';
+              ? 'Belum ada versi baru yang tersedia.'
+              : 'Tidak dapat memeriksa pembaruan. Periksa koneksi internet lalu coba lagi.';
         });
       }
     } catch (_) {
@@ -208,7 +207,7 @@ class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
                         const SizedBox(height: 20),
                         const LinearProgressIndicator(),
                         const SizedBox(height: 10),
-                        const Text('Memeriksa rilis GitHub...'),
+                        const Text('Memeriksa pembaruan...'),
                       ] else if (_error != null) ...[
                         const SizedBox(height: 16),
                         Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
@@ -255,10 +254,6 @@ class _AppUpdateScreenState extends ConsumerState<AppUpdateScreen> {
                     ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Rilis aplikasi diambil dari GitHub. Android akan meminta persetujuan pemasangan APK; Windows akan membuka installer yang diunduh.',
               ),
             ],
           ),

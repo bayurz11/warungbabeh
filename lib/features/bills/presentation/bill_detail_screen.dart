@@ -186,7 +186,8 @@ class _BillDetailScreenState extends ConsumerState<BillDetailScreen> {
                         value: _currency(bill.discountTotal),
                       ),
                       _SummaryRow(
-                        label: 'Pajak (${bill.taxRatePercent.toStringAsFixed(2)}%)',
+                        label:
+                            'Pajak (${_formatTaxRate(bill.taxRatePercent)} %)',
                         value: _currency(bill.taxTotal),
                       ),
                       _SummaryRow(
@@ -1064,6 +1065,12 @@ class _BillDetailScreenState extends ConsumerState<BillDetailScreen> {
 
     return 'Rp $buffer';
   }
+
+  String _formatTaxRate(double value) => value
+      .toStringAsFixed(2)
+      .replaceFirst(RegExp(r'0+$'), '')
+      .replaceFirst(RegExp(r'\.$'), '')
+      .replaceAll('.', ',');
 }
 
 class _HeaderCard extends StatelessWidget {

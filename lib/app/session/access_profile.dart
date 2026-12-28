@@ -156,6 +156,10 @@ class AppAccessProfile {
       return canManageReminderSettings;
     }
 
+    if (path == '/settings/push-notifications') {
+      return canManageRestaurantProfile;
+    }
+
     if (path == '/settings/printers') {
       return canViewPrinters;
     }

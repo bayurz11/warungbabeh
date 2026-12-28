@@ -35,6 +35,28 @@ class AuthRepository {
     }
   }
 
+  Future<void> registerPushToken({
+    required String accessToken,
+    required String fcmToken,
+  }) async {
+    await _dio.put<void>(
+      '/auth/push-token',
+      data: {'token': fcmToken, 'platform': 'android'},
+      options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+    );
+  }
+
+  Future<void> unregisterPushToken({
+    required String accessToken,
+    required String fcmToken,
+  }) async {
+    await _dio.delete<void>(
+      '/auth/push-token',
+      data: {'token': fcmToken},
+      options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+    );
+  }
+
   Future<AuthUser> fetchCurrentUser({required String token}) async {
     final response = await _dio.get<Map<String, dynamic>>(
       '/auth/me',

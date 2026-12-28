@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:restopos_mobile/features/auth/data/auth_repository.dart';
 import 'package:restopos_mobile/features/auth/data/models/app_session.dart';
+import 'package:restopos_mobile/app/notifications/push_notification_service.dart';
 
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('SharedPreferences must be overridden in main().');
@@ -39,6 +41,14 @@ class SessionController extends Notifier<SessionState> {
         jsonDecode(rawSession) as Map<String, dynamic>,
       );
 
+      unawaited(
+        Future<void>.microtask(
+          () => ref
+              .read(pushNotificationServiceProvider)
+              .syncToken(session.token),
+        ),
+      );
+
       return SessionState(session: session);
     } catch (_) {
       secureStorage.delete(key: _sessionKey);
@@ -67,6 +77,9 @@ class SessionController extends Notifier<SessionState> {
       await prefs.setString(_lastUsernameKey, username);
 
       state = SessionState(session: session);
+      unawaited(
+        ref.read(pushNotificationServiceProvider).syncToken(session.token),
+      );
       return true;
     } catch (error) {
       state = state.copyWith(isLoading: false, errorMessage: _mapError(error));
@@ -78,6 +91,9 @@ class SessionController extends Notifier<SessionState> {
     final session = state.session;
 
     if (session != null) {
+      await ref
+          .read(pushNotificationServiceProvider)
+          .unregisterToken(session.token);
       await ref.read(authRepositoryProvider).logout(token: session.token);
     }
 

@@ -143,6 +143,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ],
                         if (profile.canManageRestaurantProfile) ...[
                           _SettingTile(
+                            title: 'Notifikasi Pesanan',
+                            subtitle:
+                                'Atur pemberitahuan pesanan masuk untuk dapur, bar, waiter, QR, dan kasir.',
+                            icon: HeroiconsOutline.bellAlert,
+                            onTap: () =>
+                                _openRoute('/settings/push-notifications'),
+                          ),
+                          const SizedBox(height: 12),
+                          _SettingTile(
                             title: 'Pengaturan Pajak',
                             subtitle:
                                 'Atur tarif pajak untuk seluruh pesanan baru di cabang aktif.',
@@ -188,7 +197,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         _SettingTile(
                           title: 'Pembaruan Aplikasi',
                           subtitle:
-                              'Periksa versi baru Warung Babeh dari GitHub.',
+                              'Periksa dan pasang versi terbaru Warung Babeh.',
                           icon: HeroiconsOutline.arrowDownTray,
                           onTap: () => _openRoute('/settings/app-update'),
                         ),
