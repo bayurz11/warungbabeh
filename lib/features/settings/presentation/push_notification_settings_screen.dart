@@ -24,6 +24,7 @@ class _PushNotificationSettingsScreenState
     waiterReady: true,
     qrPending: true,
     cashierBill: true,
+    operationalReminders: true,
   );
   bool _loading = true;
   bool _saving = false;
@@ -160,6 +161,17 @@ class _PushNotificationSettingsScreenState
                       value: _settings.cashierBill,
                       onChanged: (value) =>
                           _save(_settings.copyWith(cashierBill: value)),
+                      green: green,
+                      outline: outline,
+                    ),
+                    _switchTile(
+                      title: 'Reminder operasional',
+                      subtitle:
+                          'Kirim pengingat reservasi dan katering/event yang segera dimulai sesuai jadwal reminder.',
+                      value: _settings.operationalReminders,
+                      onChanged: (value) => _save(
+                        _settings.copyWith(operationalReminders: value),
+                      ),
                       green: green,
                       outline: outline,
                     ),

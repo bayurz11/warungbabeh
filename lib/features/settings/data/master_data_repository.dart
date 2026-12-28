@@ -840,6 +840,7 @@ class PushNotificationSettingsData {
     required this.waiterReady,
     required this.qrPending,
     required this.cashierBill,
+    required this.operationalReminders,
   });
 
   final bool enabled;
@@ -848,6 +849,7 @@ class PushNotificationSettingsData {
   final bool waiterReady;
   final bool qrPending;
   final bool cashierBill;
+  final bool operationalReminders;
 
   factory PushNotificationSettingsData.fromJson(Map<String, dynamic> json) =>
       PushNotificationSettingsData(
@@ -857,6 +859,10 @@ class PushNotificationSettingsData {
         waiterReady: _asBool(json['waiter_ready'], fallback: true),
         qrPending: _asBool(json['qr_pending'], fallback: true),
         cashierBill: _asBool(json['cashier_bill'], fallback: true),
+        operationalReminders: _asBool(
+          json['operational_reminders'],
+          fallback: true,
+        ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -866,6 +872,7 @@ class PushNotificationSettingsData {
     'waiter_ready': waiterReady,
     'qr_pending': qrPending,
     'cashier_bill': cashierBill,
+    'operational_reminders': operationalReminders,
   };
 
   PushNotificationSettingsData copyWith({
@@ -875,6 +882,7 @@ class PushNotificationSettingsData {
     bool? waiterReady,
     bool? qrPending,
     bool? cashierBill,
+    bool? operationalReminders,
   }) => PushNotificationSettingsData(
     enabled: enabled ?? this.enabled,
     kitchenNew: kitchenNew ?? this.kitchenNew,
@@ -882,6 +890,7 @@ class PushNotificationSettingsData {
     waiterReady: waiterReady ?? this.waiterReady,
     qrPending: qrPending ?? this.qrPending,
     cashierBill: cashierBill ?? this.cashierBill,
+    operationalReminders: operationalReminders ?? this.operationalReminders,
   );
 }
 
