@@ -2,10 +2,10 @@ Unicode true
 ManifestDPIAware true
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.2.1"
+  !define APP_VERSION "1.2.2"
 !endif
 !ifndef APP_BUILD
-  !define APP_BUILD "5"
+  !define APP_BUILD "6"
 !endif
 
 !define APP_NAME "Warung Babeh"
@@ -24,7 +24,7 @@ SetCompressor /SOLID lzma
 ShowInstDetails show
 ShowUninstDetails show
 
-VIProductVersion "1.2.1.${APP_BUILD}"
+VIProductVersion "1.2.2.${APP_BUILD}"
 VIAddVersionKey "ProductName" "${APP_NAME}"
 VIAddVersionKey "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey "FileVersion" "${APP_VERSION}.${APP_BUILD}"
