@@ -10,14 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:restopos_mobile/app/debug/app_logger.dart';
 import 'package:restopos_mobile/app/resto_pos_app.dart';
 import 'package:restopos_mobile/app/session/session_controller.dart';
-import 'package:restopos_mobile/firebase_options.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    await Firebase.initializeApp();
   }
 }
 
@@ -26,9 +23,7 @@ Future<void> main() async {
   await AppLogger.init();
   if (defaultTargetPlatform == TargetPlatform.android) {
     try {
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
+      await Firebase.initializeApp();
       FirebaseMessaging.onBackgroundMessage(
         firebaseMessagingBackgroundHandler,
       );
