@@ -57,6 +57,14 @@ add_subdirectory("runner")
 # them to the application.
 include(flutter/generated_plugins.cmake)
 
+# flutter_local_notifications_windows currently uses the deprecated experimental
+# coroutine header. Silence the MSVC STL deprecation error for this plugin only.
+if(TARGET flutter_local_notifications_windows)
+  target_compile_definitions(flutter_local_notifications_windows PRIVATE
+    _SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+  )
+endif()
+
 
 # === Installation ===
 # Support files are copied into place next to the executable, so that it can
