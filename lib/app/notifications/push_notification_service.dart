@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -19,6 +20,34 @@ class PushNotificationService {
   final AuthRepository _authRepository;
   StreamSubscription<String>? _tokenRefreshSubscription;
   StreamSubscription<RemoteMessage>? _foregroundMessageSubscription;
+  StreamSubscription<RemoteMessage>? _openedMessageSubscription;
+  final _opened = StreamController<Map<String, dynamic>>.broadcast();
+  Map<String, dynamic>? _pending;
+  bool _initialMessageChecked = false;
+
+  Stream<Map<String, dynamic>> get openedNotifications => _opened.stream;
+
+  Map<String, dynamic>? takePendingNotification() {
+    final result = _pending;
+    _pending = null;
+    return result;
+  }
+
+  void _open(Map<String, dynamic> data) {
+    _pending = data;
+    _opened.add(data);
+  }
+
+  void _openPayload(String? payload) {
+    if (payload == null || payload.isEmpty) return;
+    try {
+      final data = jsonDecode(payload);
+      if (data is Map<String, dynamic>) _open(data);
+    } on FormatException {
+      // Ignore notifications without a valid payload.
+    }
+  }
+
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
   bool _localNotificationsReady = false;
@@ -31,6 +60,14 @@ class PushNotificationService {
     if (!_isReadyForAndroid) return;
 
     try {
+      await _initializeLocalNotifications();
+      _openedMessageSubscription ??= FirebaseMessaging.onMessageOpenedApp
+          .listen((message) => _open(message.data));
+      if (!_initialMessageChecked) {
+        _initialMessageChecked = true;
+        final initial = await FirebaseMessaging.instance.getInitialMessage();
+        if (initial != null) _open(initial.data);
+      }
       var settings = await FirebaseMessaging.instance.getNotificationSettings();
       if (settings.authorizationStatus == AuthorizationStatus.notDetermined) {
         settings = await FirebaseMessaging.instance.requestPermission(
@@ -45,7 +82,6 @@ class PushNotificationService {
         return;
       }
 
-      await _initializeLocalNotifications();
       await _foregroundMessageSubscription?.cancel();
       _foregroundMessageSubscription = FirebaseMessaging.onMessage.listen(
         _showForegroundNotification,
@@ -83,7 +119,13 @@ class PushNotificationService {
     );
     await _localNotifications.initialize(
       const InitializationSettings(android: androidSettings),
+      onDidReceiveNotificationResponse: (response) =>
+          _openPayload(response.payload),
     );
+    final launch = await _localNotifications.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp == true) {
+      _openPayload(launch?.notificationResponse?.payload);
+    }
     final android = _localNotifications
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -123,6 +165,7 @@ class PushNotificationService {
           icon: '@mipmap/ic_launcher',
         ),
       ),
+      payload: jsonEncode(message.data),
     );
   }
 
@@ -133,6 +176,7 @@ class PushNotificationService {
     _tokenRefreshSubscription = null;
     await _foregroundMessageSubscription?.cancel();
     _foregroundMessageSubscription = null;
+    _pending = null;
     try {
       final token = await FirebaseMessaging.instance.getToken();
       if (token != null && token.isNotEmpty) {

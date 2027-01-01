@@ -17,6 +17,21 @@ class NotificationsRepository {
 
   final Dio _dio;
 
+  Future<OperationalEventsPage> fetchOperationalEvents({int? afterId}) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/notifications/operational-events',
+      queryParameters: {if (afterId != null) 'after_id': afterId},
+    );
+    final json = response.data ?? const <String, dynamic>{};
+    return OperationalEventsPage(
+      branchId: _asInt(json['branch_id']),
+      cursor: _asInt(json['cursor']),
+      events: (json['data'] as List<dynamic>? ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .toList(),
+    );
+  }
+
   Future<NotificationsData> fetchNotifications() async {
     final response = await _dio.get<Map<String, dynamic>>('/notifications');
     final summary = NotificationSummary.fromJson(
@@ -50,6 +65,18 @@ class NotificationsRepository {
       data: {if (channel != null && channel.isNotEmpty) 'channel': channel},
     );
   }
+}
+
+class OperationalEventsPage {
+  const OperationalEventsPage({
+    required this.branchId,
+    required this.cursor,
+    required this.events,
+  });
+
+  final int branchId;
+  final int cursor;
+  final List<Map<String, dynamic>> events;
 }
 
 class NotificationsData {

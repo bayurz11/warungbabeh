@@ -155,6 +155,9 @@ class SessionController extends Notifier<SessionState> {
             value: jsonEncode(refreshedSession.toJson()),
           );
       state = SessionState(session: refreshedSession);
+      unawaited(
+        ref.read(pushNotificationServiceProvider).syncToken(session.token),
+      );
       return true;
     } catch (error) {
       state = state.copyWith(isLoading: false, errorMessage: _mapError(error));

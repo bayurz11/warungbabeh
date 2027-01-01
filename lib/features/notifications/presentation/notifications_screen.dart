@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:heroicons_flutter/heroicons_flutter.dart';
 import 'package:restopos_mobile/app/session/access_profile.dart';
+import 'package:restopos_mobile/app/notifications/operational_notification_route.dart';
 import 'package:restopos_mobile/app/session/session_controller.dart';
 import 'package:restopos_mobile/app/widgets/app_back_button.dart';
 import 'package:restopos_mobile/app/widgets/swipe_back_wrapper.dart';
@@ -579,23 +580,26 @@ class _NotificationCard extends ConsumerWidget {
 
   Future<void> _handleTap(BuildContext context, WidgetRef ref) async {
     if (!item.isRead) {
-      await _markRead(ref);
+      try {
+        await _markRead(ref);
+      } catch (_) {
+        // Navigation remains available if marking the notification fails.
+      }
     }
 
     if (!context.mounted) {
       return;
     }
 
-    if (item.entityType == 'qr_order') {
-      await context.push('/qr-orders');
-      if (context.mounted) {
-        await _refreshLinkedData(ref);
-      }
-      return;
-    }
-
-    if (item.billId != null) {
-      await context.push('/bills/${item.billId}');
+    final access = AppAccessProfile.fromSession(
+      ref.read(sessionControllerProvider).session,
+    );
+    final route = operationalNotificationRoute({
+      'channel': item.channel,
+      if (item.billId != null) 'bill_id': item.billId,
+    }, access);
+    if (route != null) {
+      await context.push(route);
       if (context.mounted) {
         await _refreshLinkedData(ref);
       }
